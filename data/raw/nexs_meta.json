@@ -1,12 +1,11 @@
 {
-  "status": "seed",
-  "source": "seed:DelayDump.xlsx",
-  "lastAttemptAt": null,
+  "source": "api",
+  "lastAttemptAt": "2026-12-19T11:41:57Z",
+  "facilityCode": "NXS1",
   "lastSuccessAt": null,
   "reportAsOn": null,
-  "facilityCode": null,
   "rows": 10477,
   "buckets": [],
-  "error": null,
-  "note": "Seeded from DelayDump.xlsx. The first live sync (cron / 'Sync NexS API Now') replaces this."
+  "error": "NexS session cookie expired (401/403). Update NEXS_COOKIE secret or upload NexS dump manually.",
+  "status": "auth_expired"
 }
