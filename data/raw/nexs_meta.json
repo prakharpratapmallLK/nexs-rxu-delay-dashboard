@@ -1,11 +1,12 @@
 {
-  "source": "api",
-  "lastAttemptAt": "2026-12-19T11:54:01Z",
-  "facilityCode": "NXS1",
-  "lastSuccessAt": null,
+  "status": "manual_upload",
+  "source": "manual-upload",
+  "lastAttemptAt": "2026-12-19T12:02:46Z",
+  "lastSuccessAt": "2026-12-19T12:02:46Z",
   "reportAsOn": null,
-  "rows": 10477,
+  "facilityCode": null,
+  "rows": 20116,
   "buckets": [],
-  "error": "NexS session cookie expired (401/403). Update NEXS_COOKIE secret or upload NexS dump manually.",
-  "status": "auth_expired"
+  "error": null,
+  "fileName": "nexs-jit-dump_NXS1_20261219-1732.csv"
 }
