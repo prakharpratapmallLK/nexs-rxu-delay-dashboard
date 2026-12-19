@@ -1,0 +1,42 @@
+Workbook: /mnt/user-data/uploads/DelayDump.xlsx
+Workbook NOW() is pinned to [2026-12-17 10:26:00, 2026-12-17 10:27:00) IST -> using 2026-12-17 10:26:30
+
+nexs_dump.json: 10477 records
+rxu_dump.csv: 10590 rows
+Extracted 10477 Nexs rows, 10590 RxU rows from the workbook
+
+== Layer A: Net_Dump row-level parity (21 columns) ==
+PASS  220,017 cells identical to the workbook's Net_Dump
+NOTE  default (non-compat) mode differs from Excel only in: {'Last Update Since': 10, 'Time Bucket': 2}  [expected: Time Bucket = tray-making rows with Last Update Since = 0 shown as '>70 Hrs' by Excel (quirk Q1)]
+
+== Layer B/C: the 8 pivot tables on the 'pivot' sheet ==
+  3 pivot(s) differ at the pinned clock; scanning earlier clocks (volatile NOW() / un-refreshed pivots) ...
+PASS  pivot 1A (PivotTable1 @ A3:P9: Status x Days): 30 cells, grand total 10,477 identical
+PASS  pivot 1B (PivotTable2 @ A13:P28: Department x Days): 105 cells, grand total 10,477 identical
+PASS  pivot  2 (PivotTable3 @ R5:Z19: Department x Time Bucket): identical when the clock is 10:06-10:06 IST (["col caption 'COUNT' shown for '0-2HRS'"]). The workbook's pivot was last refreshed then; Net_Dump was recalculated later (pinned NOW 10:26) so the sheet is stale by ~20 min.
+PASS  pivot  3 (PivotTable4 @ AD4:AI19: Days x Fail Days): 34 cells, grand total 759 identical
+PASS  pivot  4 (PivotTable6 @ AO4:AT18: Days x Fresh Days): 26 cells, grand total 7,737 identical
+PASS  pivot  5 (PivotTable5 @ AX4:BD16: Department x Fresh Days): 34 cells, grand total 7,789 identical
+NOTE  pivot  6 (PivotTable7 @ BL5:BS12: Fresh Days x hourly bucket of days): STALE IN WORKBOOK - sheet total 10,624 vs 9,651 derived from the workbook's own Net_Dump (pipeline == Excel's Net_Dump). The pivot cache holds an older NexS dump; press Refresh in Excel to see current numbers.
+PASS  pivot  7 (PivotTable8 @ BU5:CI29: Time Bucket > Status x Days): identical when the clock is 10:05-10:06 IST (no renames). The workbook's pivot was last refreshed then; Net_Dump was recalculated later (pinned NOW 10:26) so the sheet is stale by ~20 min.
+
+== Headline numbers (pivot 1A / 1B vs pipeline KPIs) ==
+PASS  Total WIP: 10,477
+PASS  Fresh: 9,660
+PASS  Fail: 786
+PASS  Tray Making (fresh+fail): 31
+PASS  Department 'ARC Coating': 1,873
+PASS  Department 'Calculation': 294
+PASS  Department 'Coating': 3,203
+PASS  Department 'FQC': 1,900
+PASS  Department 'Fqc Rework': 74
+PASS  Department 'Hardcoat Rework': 240
+PASS  Department 'Mixing': 53
+PASS  Department 'SH done': 1,896
+PASS  Department 'Surfacing': 659
+PASS  Department 'Surfacing Conveyor': 242
+PASS  Department 'Surfacing Rework': 12
+PASS  Department 'Tray Making': 28
+PASS  Department 'Tray Making Fail': 3
+
+ALL CHECKS PASSED - process_delays.py reproduces DelayDump.xlsx exactly (pivots flagged STALE are stale inside the workbook itself).

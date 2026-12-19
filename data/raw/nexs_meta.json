@@ -1,0 +1,12 @@
+{
+  "status": "seed",
+  "source": "seed:DelayDump.xlsx",
+  "lastAttemptAt": null,
+  "lastSuccessAt": null,
+  "reportAsOn": null,
+  "facilityCode": null,
+  "rows": 10477,
+  "buckets": [],
+  "error": null,
+  "note": "Seeded from DelayDump.xlsx. The first live sync (cron / 'Sync NexS API Now') replaces this."
+}

@@ -1,0 +1,328 @@
+{
+  "source": "DelayDump.xlsx!pivot (xl/pivotTables/*.xml)",
+  "generatedAt": "2026-12-19T08:44:14+00:00",
+  "note": "excelHiddenItems is the literal manual-filter state saved in the workbook. It is used ONLY by verify_against_excel.py to reproduce the Excel numbers; the dashboard itself does not hide those items.",
+  "pivots": [
+    {
+      "id": "1A",
+      "title": "Status x Customer Ageing (Days)",
+      "excelName": "PivotTable1",
+      "sheet": "pivot",
+      "ref": "A3:P9",
+      "firstHeaderRow": 1,
+      "firstDataRow": 2,
+      "firstDataCol": 1,
+      "rowFields": [
+        "Status"
+      ],
+      "colField": "Days",
+      "pageFields": [
+        "Jit Group Status"
+      ],
+      "valueField": "Fitting ID",
+      "aggregation": "count",
+      "excelHiddenItems": {
+        "Jit Group Status": [
+          "",
+          "Jit Group Status",
+          "OMA SYNCED",
+          "QC Fail:::Lens Tray Making",
+          "QC_FAIL:::OMA SYNCED",
+          "RXU REJECTED"
+        ],
+        "Status": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "1B",
+      "title": "Department x Customer Ageing (Days)",
+      "excelName": "PivotTable2",
+      "sheet": "pivot",
+      "ref": "A13:P28",
+      "firstHeaderRow": 1,
+      "firstDataRow": 2,
+      "firstDataCol": 1,
+      "rowFields": [
+        "Department"
+      ],
+      "colField": "Days",
+      "pageFields": [
+        "Jit Group Status",
+        "Status"
+      ],
+      "valueField": "Fitting ID",
+      "aggregation": "count",
+      "excelHiddenItems": {
+        "Department": [
+          ""
+        ],
+        "Status": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "title": "Department x Station Dwell Time Bucket",
+      "excelName": "PivotTable3",
+      "sheet": "pivot",
+      "ref": "R5:Z19",
+      "firstHeaderRow": 1,
+      "firstDataRow": 2,
+      "firstDataCol": 1,
+      "rowFields": [
+        "Department"
+      ],
+      "colField": "Time Bucket",
+      "pageFields": [
+        "Jit Group Status",
+        "Status",
+        "Days"
+      ],
+      "valueField": "Fitting ID",
+      "aggregation": "count",
+      "excelHiddenItems": {
+        "Jit Group Status": [
+          "BLANK PICKING",
+          "Jit Group Status",
+          "OMA SYNCED",
+          "QC Fail:::Lens Tray Making",
+          "QC_FAIL:::BLANK PICKING",
+          "QC_FAIL:::OMA SYNCED",
+          "RXU REJECTED",
+          "SYNCED"
+        ],
+        "Days": [
+          "",
+          "28",
+          "29",
+          "32",
+          "34",
+          "37",
+          "39",
+          "40",
+          "42"
+        ],
+        "Department": [
+          "Pending Picking"
+        ],
+        "Status": [
+          ""
+        ],
+        "Time Bucket": [
+          "",
+          ">70 Hrs",
+          "Production Done not Marked"
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "title": "QC-Fail: Customer Ageing x Fail Days",
+      "excelName": "PivotTable4",
+      "sheet": "pivot",
+      "ref": "AD4:AI19",
+      "firstHeaderRow": 1,
+      "firstDataRow": 2,
+      "firstDataCol": 1,
+      "rowFields": [
+        "Days"
+      ],
+      "colField": "Fail Days",
+      "pageFields": [
+        "Status",
+        "Jit Group Status"
+      ],
+      "valueField": "Fitting ID",
+      "aggregation": "count",
+      "excelHiddenItems": {
+        "Jit Group Status": [
+          "",
+          "Jit Group Status",
+          "OMA SYNCED",
+          "QC Fail:::Lens Tray Making",
+          "QC_FAIL:::OMA SYNCED",
+          "RXU REJECTED",
+          "SYNCED"
+        ],
+        "Days": [
+          "14"
+        ],
+        "Status": [
+          "",
+          "Fresh",
+          "Tray Making Fresh",
+          "Tray Making fail"
+        ],
+        "Fail Days": [
+          "4",
+          "Not Synced To Rxu"
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "title": "Fresh: Customer Ageing x Fresh Days",
+      "excelName": "PivotTable6",
+      "sheet": "pivot",
+      "ref": "AO4:AT18",
+      "firstHeaderRow": 1,
+      "firstDataRow": 2,
+      "firstDataCol": 1,
+      "rowFields": [
+        "Days"
+      ],
+      "colField": "Fresh Days",
+      "pageFields": [
+        "Status",
+        "Jit Group Status"
+      ],
+      "valueField": "Fitting ID",
+      "aggregation": "count",
+      "excelHiddenItems": {
+        "Jit Group Status": [
+          "Jit Group Status",
+          "OMA SYNCED",
+          "QC Fail:::Lens Tray Making",
+          "QC_FAIL:::OMA SYNCED",
+          "RXU REJECTED",
+          "SYNCED"
+        ],
+        "Days": [
+          "15",
+          "4"
+        ],
+        "Status": [
+          ""
+        ],
+        "Fresh Days": [
+          "",
+          "14",
+          "Fail Order",
+          "Production done not marked"
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "title": "Fresh WIP: Department x Fresh Days",
+      "excelName": "PivotTable5",
+      "sheet": "pivot",
+      "ref": "AX4:BD16",
+      "firstHeaderRow": 1,
+      "firstDataRow": 2,
+      "firstDataCol": 1,
+      "rowFields": [
+        "Department"
+      ],
+      "colField": "Fresh Days",
+      "pageFields": [
+        "Status",
+        "Jit Group Status"
+      ],
+      "valueField": "Fitting ID",
+      "aggregation": "count",
+      "excelHiddenItems": {
+        "Jit Group Status": [
+          "Jit Group Status",
+          "OMA SYNCED",
+          "QC Fail:::Lens Tray Making",
+          "QC_FAIL:::OMA SYNCED",
+          "RXU REJECTED",
+          "SYNCED"
+        ],
+        "Department": [
+          "",
+          "Core TBA",
+          "Tray Making",
+          "Tray Making Fail"
+        ],
+        "Status": [
+          ""
+        ],
+        "Fresh Days": [
+          "",
+          "Fail Order",
+          "Production done not marked"
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "title": "Order Aging bucket x Fresh Days",
+      "excelName": "PivotTable7",
+      "sheet": "pivot",
+      "ref": "BL5:BS12",
+      "firstHeaderRow": 1,
+      "firstDataRow": 2,
+      "firstDataCol": 1,
+      "rowFields": [
+        "Fresh Days"
+      ],
+      "colField": "hourly bucket of days",
+      "pageFields": [
+        "data",
+        "Status"
+      ],
+      "valueField": "Fitting ID",
+      "aggregation": "count",
+      "excelHiddenItems": {
+        "Status": [
+          "",
+          "Fail",
+          "Tray Making Fresh",
+          "Tray Making fail"
+        ],
+        "Fresh Days": [
+          "4"
+        ],
+        "data": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "title": "Time Bucket / Status x Customer Ageing (Days)",
+      "excelName": "PivotTable8",
+      "sheet": "pivot",
+      "ref": "BU5:CI29",
+      "firstHeaderRow": 1,
+      "firstDataRow": 2,
+      "firstDataCol": 1,
+      "rowFields": [
+        "Time Bucket",
+        "Status"
+      ],
+      "colField": "Days",
+      "pageFields": [
+        "Jit Group Status"
+      ],
+      "valueField": "Shipping Package ID",
+      "aggregation": "count",
+      "excelHiddenItems": {
+        "Jit Group Status": [
+          "",
+          "Jit Group Status",
+          "LENS LAB",
+          "OMA SYNCED",
+          "QC Fail:::Lens Tray Making",
+          "QC_FAIL:::OMA SYNCED",
+          "RXU REJECTED",
+          "SYNCED"
+        ],
+        "Status": [
+          ""
+        ],
+        "Time Bucket": [
+          "",
+          "0-2Hrs",
+          ">70 Hrs",
+          ">72 Hrs"
+        ]
+      }
+    }
+  ]
+}
